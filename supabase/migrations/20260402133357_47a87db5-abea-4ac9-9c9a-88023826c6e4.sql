@@ -1,0 +1,1 @@
+DROP TRIGGER IF EXISTS trg_deactivate_old_sessions ON public.user_sessions;

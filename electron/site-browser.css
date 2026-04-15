@@ -1,0 +1,326 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #030408;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.browser-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: relative;
+}
+
+#tab-bar {
+    height: 37px;
+    background: #1a1b26;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 8px;
+    gap: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    -webkit-app-region: drag;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+#tab-bar::-webkit-scrollbar {
+    height: 0;
+}
+
+.tab {
+    height: 32px;
+    min-width: 100px;
+    max-width: 200px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    -webkit-app-region: no-drag;
+    flex-shrink: 0;
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.tab.active {
+    background: #0b0c14;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.tab-title {
+    flex: 1;
+    font-size: 11px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab.active .tab-title {
+    color: #fff;
+}
+
+.tab-close {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.tab:hover .tab-close {
+    opacity: 0.6;
+}
+
+.tab.single-tab .tab-close {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tab-close svg {
+    width: 10px;
+    height: 10px;
+    stroke: #94a3b8;
+}
+
+#new-tab-btn {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    margin-left: 4px;
+    margin-bottom: 4px;
+    opacity: 0.5;
+    transition: all 0.15s;
+}
+
+#new-tab-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: #94a3b8;
+}
+
+#nav-bar {
+    height: 49px;
+    background: #0b0c14;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-controls {
+    display: flex;
+    gap: 8px;
+    -webkit-app-region: no-drag;
+}
+
+.nav-button {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.nav-button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.nav-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.address-bar {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    height: 32px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-app-region: no-drag;
+    user-select: all;
+}
+
+.address-bar span:first-child {
+    color: #4f46e5;
+    margin-right: 4px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+#url-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.premium-tag {
+    font-size: 9px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+    -webkit-app-region: no-drag;
+}
+
+.statusbar {
+    height: 24px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    background: rgba(79, 70, 229, 0.08);
+    border-bottom: 1px solid rgba(79, 70, 229, 0.12);
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.statusbar[data-visible="true"] {
+    display: flex;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+    flex-shrink: 0;
+}
+
+.browser-viewport {
+    flex: 1;
+    min-height: 0;
+}
+
+.error-overlay {
+    position: absolute;
+    inset: 84px 0 0 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(180deg, rgba(3, 4, 8, 0.96), rgba(3, 4, 8, 0.99));
+    z-index: 10;
+}
+
+.error-overlay[data-visible="true"] {
+    display: flex;
+}
+
+.error-card {
+    width: min(100%, 520px);
+    padding: 28px;
+    border-radius: 18px;
+    background: #111827;
+    border: 1px solid rgba(239, 68, 68, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+.error-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-card h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: #fff;
+}
+
+.error-desc {
+    margin: 0 0 12px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.error-url-display {
+    margin: 0 0 18px;
+    color: #818cf8;
+    font-size: 12px;
+    word-break: break-word;
+}
+
+.retry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid rgba(79, 70, 229, 0.28);
+    border-radius: 10px;
+    background: rgba(79, 70, 229, 0.14);
+    color: #c7d2fe;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.retry-btn:hover {
+    background: rgba(79, 70, 229, 0.24);
+    border-color: rgba(79, 70, 229, 0.45);
+}
+
+.retry-btn svg {
+    flex-shrink: 0;
+}

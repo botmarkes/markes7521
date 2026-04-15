@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 93%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 93%;
+
+    --primary: 43 80% 50%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 40 30% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 43 80% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 43 80% 50%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 220 6% 10%;
+    --sidebar-foreground: 0 0% 93%;
+    --sidebar-primary: 43 80% 50%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 43 80% 50%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-border: 220 4% 18%;
+    --sidebar-ring: 43 80% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(43, 80%, 50%), hsl(35, 85%, 42%));
+    --gradient-subtle: linear-gradient(135deg, hsl(43, 80%, 50% / 0.15), hsl(43, 80%, 50% / 0.05));
+    --shadow-glow: 0 0 30px hsl(43 80% 50% / 0.15);
+    --shadow-glow-strong: 0 0 40px hsl(43 80% 50% / 0.25);
+    --shadow-card: 0 2px 12px hsl(0 0% 0% / 0.4);
+    --shadow-card-hover: 0 8px 32px hsl(0 0% 0% / 0.6);
+
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .light {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 43 80% 50%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 43 30% 92%;
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 43 80% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 43 80% 50%;
+
+    --sidebar-background: 43 10% 97%;
+    --sidebar-foreground: 0 0% 12%;
+    --sidebar-primary: 43 80% 50%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 43 80% 50%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 43 80% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(43, 80%, 50%), hsl(35, 85%, 42%));
+    --gradient-subtle: linear-gradient(135deg, hsl(43, 80%, 50% / 0.1), hsl(43, 80%, 50% / 0.03));
+    --shadow-glow: 0 0 30px hsl(43 80% 50% / 0.1);
+    --shadow-glow-strong: 0 0 40px hsl(43 80% 50% / 0.15);
+    --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.06);
+    --shadow-card-hover: 0 8px 24px hsl(0 0% 0% / 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 20%);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(0 0% 30%);
+  }
+
+  /* Focus ring for accessibility (AA contrast) */
+  :focus-visible {
+    outline: 2px solid hsl(43 80% 50%);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card-tool {
+    @apply relative bg-card border border-border rounded-xl p-4 transition-all duration-300 overflow-hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .card-tool:hover {
+    @apply border-primary/30;
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+  }
+
+  .badge-category {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer select-none;
+  }
+  .badge-active {
+    background: var(--gradient-primary);
+    @apply text-primary-foreground shadow-sm;
+  }
+  .badge-inactive {
+    @apply bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80;
+  }
+
+  .btn-open {
+    background: var(--gradient-primary);
+    @apply text-primary-foreground font-semibold px-4 py-2 rounded-lg transition-all duration-200 text-sm;
+  }
+  .btn-open:hover {
+    @apply opacity-90;
+    box-shadow: 0 0 20px hsl(43 80% 50% / 0.3);
+  }
+  .btn-open:disabled {
+    @apply opacity-40 cursor-not-allowed;
+    box-shadow: none;
+  }
+
+  .status-active {
+    @apply w-2 h-2 rounded-full bg-emerald-400;
+    box-shadow: 0 0 8px hsl(145 60% 50% / 0.5);
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-item-active {
+    @apply bg-primary/15 text-primary border border-primary/20;
+  }
+  .sidebar-item-inactive {
+    @apply text-muted-foreground hover:text-foreground hover:bg-muted/50;
+  }
+
+  .search-input {
+    @apply bg-muted/40 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 focus:border-primary/30 transition-all duration-200;
+  }
+
+  .blocked-overlay {
+    @apply fixed inset-0 z-[9999] flex items-center justify-center;
+    background: hsl(0 0% 0% / 0.95);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE public.sites ADD COLUMN extra_urls jsonb DEFAULT '[]'::jsonb;
